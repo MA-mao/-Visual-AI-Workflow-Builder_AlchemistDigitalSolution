@@ -1,0 +1,137 @@
+export const DRAG_MIME = 'application/flowforge-node'
+
+export const CATEGORIES = [
+  { id: 'triggers', label: 'Triggers' },
+  { id: 'logic', label: 'AI & Logic' },
+  { id: 'actions', label: 'Actions' },
+]
+
+export const CATEGORY_STYLES = {
+  triggers: { accent: 'text-emerald-300', border: 'border-emerald-500/50', iconBg: 'bg-emerald-500/15', mini: '#10b981' },
+  logic: { accent: 'text-violet-300', border: 'border-violet-500/50', iconBg: 'bg-violet-500/15', mini: '#8b5cf6' },
+  actions: { accent: 'text-amber-300', border: 'border-amber-500/50', iconBg: 'bg-amber-500/15', mini: '#f59e0b' },
+}
+
+export const NODE_DEFS = {
+  webhook: {
+    label: 'Webhook Listener',
+    category: 'triggers',
+    alias: 'trigger',
+    icon: 'link',
+    description: 'Starts when an HTTP request arrives',
+    outputs: ['body'],
+    required: [],
+    defaults: () => ({
+      samplePayload: '{\n  "name": "Ayesha Khan",\n  "email": "ayesha@example.com",\n  "company": "Acme Ltd",\n  "message": "We need an automation platform for 50 users."\n}',
+    }),
+  },
+  cron: {
+    label: 'Cron Schedule',
+    category: 'triggers',
+    alias: 'trigger',
+    icon: 'clock',
+    description: 'Starts on a repeating schedule',
+    outputs: ['timestamp'],
+    required: [{ key: 'expression', label: 'Cron Expression' }],
+    defaults: () => ({ expression: '*/5 * * * *', timezone: 'Asia/Karachi' }),
+  },
+  form: {
+    label: 'New Form Submission',
+    category: 'triggers',
+    alias: 'trigger',
+    icon: 'file',
+    description: 'Starts when a form is submitted',
+    outputs: ['fields.name', 'fields.email', 'fields.message'],
+    required: [{ key: 'formName', label: 'Form Name' }],
+    defaults: () => ({ formName: 'Contact Form', fields: 'name, email, message' }),
+  },
+  manual: {
+  label: 'Manual Trigger',
+  category: 'triggers',
+  alias: 'trigger',
+  icon: 'play',
+  description: 'Starts when you press Test run',
+  outputs: ['timestamp'],
+  required: [],
+  defaults: () => ({}),
+},
+  gemini: {
+    label: 'Gemini AI Prompt',
+    category: 'logic',
+    alias: 'ai_node',
+    icon: 'sparkles',
+    description: 'Generates text with a Gemini model',
+    outputs: ['output'],
+    required: [{ key: 'userPrompt', label: 'User Prompt' }],
+    defaults: () => ({
+      model: 'gemini-2.0-flash',
+      systemInstructions: 'You are a helpful assistant.',
+      userPrompt: '',
+      temperature: 0.7,
+    }),
+  },
+  condition: {
+    label: 'If/Else Router',
+    category: 'logic',
+    alias: 'condition',
+    icon: 'shuffle',
+    description: 'Routes to True or False',
+    outputs: ['result'],
+    required: [
+      { key: 'field', label: 'Field' },
+      { key: 'value', label: 'Comparison Value' },
+    ],
+    defaults: () => ({ field: '', operator: 'equals', value: '' }),
+  },
+  mapper: {
+    label: 'JSON Data Mapper',
+    category: 'logic',
+    alias: 'mapper',
+    icon: 'braces',
+    description: 'Reshapes data into a new JSON object',
+    outputs: ['data'],
+    required: [{ key: 'mapping', label: 'Mapping' }],
+    defaults: () => ({ mapping: '{\n  "email": "{{trigger.body.email}}"\n}' }),
+  },
+  email: {
+    label: 'Send Email',
+    category: 'actions',
+    alias: 'email',
+    icon: 'mail',
+    description: 'Sends an email message',
+    outputs: ['status', 'messageId'],
+    required: [
+      { key: 'to', label: 'To' },
+      { key: 'subject', label: 'Subject' },
+    ],
+    defaults: () => ({ to: '', subject: '', body: '' }),
+  },
+  http: {
+    label: 'HTTP REST Request',
+    category: 'actions',
+    alias: 'http',
+    icon: 'globe',
+    description: 'Calls any REST endpoint',
+    outputs: ['status', 'body'],
+    required: [{ key: 'url', label: 'URL' }],
+    defaults: () => ({
+      method: 'GET',
+      url: '',
+      headers: [{ key: 'Content-Type', value: 'application/json' }],
+      body: '',
+    }),
+  },
+  alert: {
+    label: 'WhatsApp / Slack Alert',
+    category: 'actions',
+    alias: 'alert',
+    icon: 'chat',
+    description: 'Sends a chat alert',
+    outputs: ['status', 'recipient'],
+    required: [
+      { key: 'recipient', label: 'Recipient' },
+      { key: 'message', label: 'Message' },
+    ],
+    defaults: () => ({ channel: 'whatsapp', recipient: '', message: '' }),
+  },
+}
